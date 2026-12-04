@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10172b" />
+  <meta name="description" content="SpeakUS: aprende inglés estadounidense con vocabulario, lectura, pronunciación y conversación." />
+  <title>SpeakUS | Tu tutor de inglés estadounidense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" data-view="home" aria-label="SpeakUS inicio">
+        <span class="brand-mark">S<span>.</span></span>
+        <span class="brand-copy"><strong>SpeakUS</strong><small>AMERICAN ENGLISH</small></span>
+      </a>
+
+      <div class="sidebar-label">TU ESPACIO</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+        <button class="nav-link" data-view="learn"><span class="nav-icon">▤</span><span>Aprender palabras</span></button>
+        <button class="nav-link" data-view="practice"><span class="nav-icon">◉</span><span>Lectura y pronunciación</span></button>
+        <button class="nav-link" data-view="conversation"><span class="nav-icon">◌</span><span>Conversación</span><span class="nav-new">BETA</span></button>
+        <button class="nav-link" data-view="progress"><span class="nav-icon">↗</span><span>Mi progreso</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-coach">
+        <div class="coach-orb">✦</div>
+        <strong>Un poco cada día.</strong>
+        <p>La constancia hace que el inglés se vuelva parte de tu vida.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Tu espacio de aprendizaje</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S<span>.</span></span><strong>SpeakUS</strong></div>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="currentPageName">Inicio</strong></div>
+        <div class="topbar-actions">
+          <label class="level-control" for="levelSelect"><span>NIVEL</span>
+            <select id="levelSelect" aria-label="Selecciona tu nivel de inglés">
+              <option value="A1">A1 · Principiante</option>
+              <option value="A2">A2 · Básico</option>
+              <option value="B1">B1 · Intermedio</option>
+              <option value="B2">B2 · Intermedio alto</option>
+              <option value="C1">C1 · Avanzado</option>
+            </select>
+          </label>
+          <div class="avatar" title="Tu perfil">U</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- HOME -->
+        <section class="view-section active" id="view-home" aria-labelledby="homeTitle">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> TU CAMINO AL INGLÉS</div>
+              <h1 id="homeTitle">Tu inglés, <span>a tu ritmo.</span></h1>
+              <p class="page-subtitle">Aprende palabras reales, practica tu voz y gana confianza hablando inglés estadounidense.</p>
+            </div>
+            <div class="date-chip"><span>✧</span><span id="todayLabel">Hoy es un buen día para aprender</span></div>
+          </div>
+
+          <div class="hero-grid">
+            <article class="hero-card">
+              <div class="hero-card-glow"></div>
+              <div class="hero-content">
+                <div class="pill pill-light"><span class="live-dot"></span> TU PRÁCTICA DE HOY</div>
+                <h2>Make English<br /><em>part of your day.</em></h2>
+                <p>Una sesión corta de vocabulario, escucha y conversación puede acercarte a tu meta.</p>
+                <button class="button button-white" data-go="learn">Empezar a aprender <span>↗</span></button>
+              </div>
+              <div class="hero-visual" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="sound-disc"><span>EN</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="floating-tag tag-top">/əˈweɪk/</div>
+                <div class="floating-tag tag-bottom">Speak with confidence</div>
+              </div>
+            </article>
+            <article class="daily-card">
+              <div class="card-topline"><span class="mini-icon">✦</span><span>PALABRA DEL DÍA</span><span class="card-menu">•••</span></div>
+              <div class="daily-word" id="dailyWord">Actually</div>
+              <div class="daily-phonetic" id="dailyPhonetic">/ˈæk.tʃu.ə.li/ <span>US</span></div>
+              <p class="daily-meaning" id="dailyMeaning">En realidad · De hecho</p>
+              <div class="daily-example" id="dailyExample">“Actually, I live near the airport.”</div>
+              <div class="daily-card-actions">
+                <button class="icon-button" id="dailySpeak" aria-label="Escuchar palabra del día" title="Escuchar">🔊</button>
+                <button class="text-button" id="dailySave">＋ Guardar palabra</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon icon-purple">▤</div><div><span class="stat-label">Palabras aprendidas</span><strong id="statWords">0</strong><small>Guardadas en tu vocabulario</small></div></article>
+            <article class="stat-card"><div class="stat-icon icon-blue">◷</div><div><span class="stat-label">Actividades realizadas</span><strong id="statMinutes">0</strong><small>Ejercicios completados aquí</small></div></article>
+            <article class="stat-card"><div class="stat-icon icon-orange">✧</div><div><span class="stat-label">Respuestas correctas</span><strong id="statCorrect">0</strong><small>En tus ejercicios</small></div></article>
+            <article class="stat-card"><div class="stat-icon icon-green">♧</div><div><span class="stat-label">Días de práctica</span><strong id="statDays">0</strong><small>Días en los que has estudiado</small></div></article>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">TU RUTINA</div><h2>Continúa aprendiendo</h2></div><span class="muted-note">Pequeños pasos, grandes avances.</span></div>
+          <div class="action-grid">
+            <button class="action-card action-vocab" data-go="learn"><span class="action-card-top"><span class="action-icon">Aa</span><span class="action-arrow">↗</span></span><strong>Vocabulario diario</strong><span>Descubre expresiones que sí se usan en Estados Unidos.</span><small>5–10 MIN <b>·</b> PALABRAS</small></button>
+            <button class="action-card action-read" data-go="practice"><span class="action-card-top"><span class="action-icon">▥</span><span class="action-arrow">↗</span></span><strong>Lee y pronuncia</strong><span>Lee una frase y escucha cómo suena tu inglés.</span><small>5 MIN <b>·</b> PRONUNCIACIÓN</small></button>
+            <button class="action-card action-talk" data-go="conversation"><span class="action-card-top"><span class="action-icon">◌</span><span class="action-arrow">↗</span></span><strong>Habla sin miedo</strong><span>Practica una conversación guiada en inglés.</span><small>5–10 MIN <b>·</b> SPEAKING</small></button>
+          </div>
+          <div class="notice-row"><span class="notice-icon">ⓘ</span><p><strong>Nota:</strong> SpeakUS está en su primera versión. Tu progreso se guarda en este navegador. Las conversaciones actuales son guiadas; el tutor de IA en tiempo real se conectará en una siguiente etapa.</p></div>
+        </section>
+
+        <!-- LEARN -->
+        <section class="view-section" id="view-learn" aria-labelledby="learnTitle">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> BUILD YOUR VOCABULARY</div><h1 id="learnTitle">Palabras que <span>se quedan.</span></h1><p class="page-subtitle">Aprende vocabulario y expresiones en inglés estadounidense según tu nivel.</p></div>
+            <div class="page-heading-mark">Aa</div>
+          </div>
+          <div class="learn-intro-panel"><div><span class="pill pill-green">TU COLECCIÓN DE HOY</span><h2 id="learnFocusTitle">Palabras útiles para cada día</h2><p id="learnFocusText">Escucha, lee el ejemplo y guarda las palabras que quieras repasar.</p></div><div class="intro-count"><strong id="dailyWordCount">5</strong><span>PALABRAS<br />PARA PRACTICAR</span></div></div>
+          <div class="toolbar-row"><div class="filter-tabs" id="vocabFilters"><button class="filter-tab active" data-filter="all">Todas</button><button class="filter-tab" data-filter="saved">Guardadas</button></div><div class="search-box"><span>⌕</span><input id="vocabSearch" type="search" placeholder="Buscar una palabra..." aria-label="Buscar vocabulario" /></div></div>
+          <div class="vocab-grid" id="vocabGrid"></div>
+          <div class="quiz-panel">
+            <div class="quiz-copy"><div class="eyebrow">QUICK CHECK</div><h2>Comprueba lo que aprendiste.</h2><p>Elige el significado correcto. Cada respuesta acertada suma a tu progreso.</p><div class="quiz-progress-track"><span id="quizProgressFill"></span></div><small id="quizProgressText">Pregunta 1 de 5</small></div>
+            <div class="quiz-question" id="quizQuestion"><span class="quiz-kicker">¿QUÉ SIGNIFICA?</span><h3 id="quizWord">Actually</h3><div class="quiz-options" id="quizOptions"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="button button-dark button-small" id="nextQuiz" disabled>Siguiente pregunta →</button></div>
+          </div>
+        </section>
+
+        <!-- PRACTICE -->
+        <section class="view-section" id="view-practice" aria-labelledby="practiceTitle">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> LISTEN · READ · REPEAT</div><h1 id="practiceTitle">Entrena tu <span>pronunciación.</span></h1><p class="page-subtitle">Escucha una frase, léela en voz alta y compara lo que el navegador logró reconocer.</p></div>
+            <div class="page-heading-mark">◉</div>
+          </div>
+          <div class="practice-layout">
+            <article class="reading-card">
+              <div class="reading-card-header"><div><span class="pill pill-green">READ ALOUD</span><h2 id="readingTitle">A normal day</h2></div><span class="level-badge" id="readingLevel">A1</span></div>
+              <p class="reading-instruction">Primero escucha la frase. Después pulsa el micrófono y léela con voz clara.</p>
+              <div class="reading-text" id="readingText">I usually wake up early and have a cup of coffee.</div>
+              <div class="reading-translation" id="readingTranslation">Normalmente me despierto temprano y tomo una taza de café.</div>
+              <div class="reading-controls"><button class="button button-outline" id="listenModel">🔊 Escuchar modelo</button><button class="button button-primary" id="startReading">🎙 Leer en voz alta</button></div>
+              <div class="speech-status" id="readingStatus" aria-live="polite">Tu micrófono todavía no está activo.</div>
+              <div class="transcript-box"><span>LO QUE RECONOCIÓ EL NAVEGADOR</span><p id="readingTranscript">Tu texto aparecerá aquí después de hablar.</p></div>
+              <div class="feedback-box" id="readingFeedback" hidden></div>
+            </article>
+            <aside class="pronunciation-side">
+              <div class="pronunciation-card"><div class="side-card-icon">✦</div><h3>Consejo de hoy</h3><p id="pronunciationTip">No intentes hablar demasiado rápido. Primero busca claridad y ritmo natural.</p><button class="text-button" id="tipSpeak">Escuchar consejo ↗</button></div>
+              <div class="pronunciation-card pale-card"><span class="eyebrow">IMPORTANTE</span><h3>¿Cómo funciona?</h3><p>El navegador convierte tu voz en texto. SpeakUS compara lo reconocido con la frase original. Esto ayuda a detectar palabras omitidas o distintas, pero no es una evaluación fonética profesional.</p></div>
+            </aside>
+          </div>
+          <div class="phrase-switcher"><button class="button button-outline" id="previousPhrase">← Anterior</button><span id="phrasePosition">Frase 1 de 3</span><button class="button button-outline" id="nextPhrase">Siguiente →</button></div>
+        </section>
+
+        <!-- CONVERSATION -->
+        <section class="view-section" id="view-conversation" aria-labelledby="conversationTitle">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> REAL-LIFE ENGLISH</div><h1>Let's <span>talk.</span></h1><p class="page-subtitle">Practica conversaciones cotidianas en inglés estadounidense.</p></div>
+            <div class="page-heading-mark">◌</div>
+          </div>
+          <div class="conversation-layout">
+            <aside class="scenario-panel"><span class="eyebrow">CHOOSE A SITUATION</span><h3>¿Qué quieres practicar?</h3><button class="scenario-button active" data-scenario="smalltalk"><span>☕</span><span><strong>Small talk</strong><small>Conocer a alguien</small></span></button><button class="scenario-button" data-scenario="airport"><span>✈</span><span><strong>At the airport</strong><small>Viajes y aeropuerto</small></span></button><button class="scenario-button" data-scenario="interview"><span>▣</span><span><strong>Job interview</strong><small>Entrevista de trabajo</small></span></button><button class="scenario-button" data-scenario="shopping"><span>⌑</span><span><strong>Shopping</strong><small>Comprar en una tienda</small></span></button><div class="scenario-level">Nivel de práctica <strong id="conversationLevel">A1 · Principiante</strong></div></aside>
+            <article class="chat-panel"><div class="chat-header"><div class="tutor-avatar">S<span>✦</span></div><div class="tutor-info"><strong>SpeakUS Tutor</strong><small><span class="status-dot"></span> Tutor de práctica guiada</small></div><button class="chat-reset" id="resetChat" title="Reiniciar conversación">↻</button></div><div class="chat-context" id="chatContext">Escenario: una conversación casual para conocer a alguien.</div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="message tutor-message"><span class="message-avatar">S</span><div class="message-bubble"><small>SPEAKUS TUTOR</small><p>Hi! Nice to meet you. What's your name?</p><button class="message-speak" data-speak="Hi! Nice to meet you. What's your name?">🔊 Escuchar</button></div></div></div><div class="chat-hint" id="chatHint">Responde en inglés. No te preocupes por cometer errores.</div><form class="chat-composer" id="chatForm"><button class="mic-chat" type="button" id="chatMic" title="Hablar en inglés" aria-label="Hablar en inglés">🎙</button><input id="chatInput" type="text" autocomplete="off" placeholder="Escribe tu respuesta en inglés..." aria-label="Tu respuesta" /><button class="send-chat" type="submit" aria-label="Enviar respuesta">↑</button></form><div class="chat-disclaimer">Conversación guiada de demostración · La IA en tiempo real se conectará después.</div></article>
+          </div>
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="view-section" id="view-progress" aria-labelledby="progressTitle">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR JOURNEY</div><h1>Tu progreso, <span>paso a paso.</span></h1><p class="page-subtitle">Mira lo que has practicado en este navegador.</p></div><div class="page-heading-mark">↗</div></div>
+          <div class="progress-overview"><article class="progress-score"><span class="eyebrow">TU RESUMEN</span><strong id="progressScore">0</strong><span>respuestas correctas</span><div class="score-decoration">✦</div></article><article class="progress-metric"><span>PALABRAS GUARDADAS</span><strong id="progressSaved">0</strong><small>Tu vocabulario personal</small></article><article class="progress-metric"><span>ACTIVIDADES REGISTRADAS</span><strong id="progressTime">0</strong><small>Ejercicios y prácticas</small></article><article class="progress-metric"><span>DÍAS ACTIVOS</span><strong id="progressActiveDays">0</strong><small>Días con actividad</small></article></div>
+          <div class="progress-bottom-grid"><article class="progress-card"><div class="section-heading compact"><div><div class="eyebrow">YOUR HABITS</div><h2>Actividad de aprendizaje</h2></div></div><div class="activity-list" id="activityList"><p class="empty-state">Todavía no hay actividad. Completa una lección para comenzar.</p></div></article><article class="progress-card goal-card"><div class="eyebrow">DAILY GOAL</div><h2>Tu meta diaria</h2><p>Empieza con 10 actividades de práctica. Lo importante es crear el hábito.</p><div class="goal-ring"><div><strong id="goalMinutes">0</strong><small>/ 10 act.</small></div></div><span class="goal-caption" id="goalCaption">Hoy todavía puedes empezar.</span></article></div>
+          <div class="progress-settings"><div><strong>¿Quieres comenzar de nuevo?</strong><p>Esto borra únicamente el progreso guardado en este navegador.</p></div><button class="button button-danger" id="resetProgress">Restablecer mi progreso</button></div>
+        </section>
+      </div>
+      <footer class="main-footer"><span>SpeakUS <b>·</b> American English, one day at a time.</span><span>Primera versión de aprendizaje</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>Para utilizar SpeakUS necesitas habilitar JavaScript en tu navegador.</noscript>
+</body>
+</html>
